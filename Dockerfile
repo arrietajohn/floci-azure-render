@@ -1,0 +1,17 @@
+FROM floci/floci-az:latest
+
+ENV FLOCI_AZ_STORAGE_MODE=memory
+ENV FLOCI_AZ_UI_ENABLED=false
+ENV FLOCI_AZ_TLS_ENABLED=false
+ENV FLOCI_AZ_SERVICES_FUNCTIONS_ENABLED=false
+ENV FLOCI_AZ_SERVICES_SEARCH_ENGINE_ENABLED=false
+ENV FLOCI_AZ_SERVICES_CONTAINER_APPS_MOCKED=true
+ENV FLOCI_AZ_SERVICES_APP_SERVICE_MOCKED=true
+ENV QUARKUS_HTTP_HOST=0.0.0.0
+
+COPY --chmod=755 render-start.sh /usr/local/bin/render-start.sh
+
+EXPOSE 10000
+
+ENTRYPOINT ["/usr/local/bin/render-start.sh"]
+CMD ["/app/application", "-Dquarkus.http.host=0.0.0.0"]
